@@ -55,22 +55,32 @@ boolean
 
 ### 2A. Trace the code
 
-**My predicted output:**
+**My predicted output (as submitted):**
 
 ```text
-TODO
+Inside: 550
+Bill: 550
 ```
 
 **Actual output:**
 
-```text
-TODO
-```
+_Not yet reported; run the snippet locally and confirm._
 
-**Explanation:**
+**Explanation (learner's reasoning):**
 
-TODO
+> The line `console.log("This line is after return");` will not execute because after return the function stops.
 
+**Mentor review:**
+
+Correct. The function receives `500` and `50`, calculates `550`, and logs `Inside: 550`. The `return total` statement sends `550` back to the caller, where it is assigned to `bill`. The caller then logs `Bill: 550`.
+
+The statement after `return` is unreachable in this execution path because `return` immediately ends the current function invocation.
+
+**Important distinction:**
+- `console.log()` displays a value; it does not send that value back to the caller.
+- `return` sends a value back to the caller and ends the current function invocation.
+
+**Review status:** Prediction and core explanation correct. Run the snippet locally and record the actual output to complete the evidence.
 ### 2B. My implementation
 
 ```js
