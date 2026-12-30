@@ -83,17 +83,56 @@ The statement after `return` is unreachable in this execution path because `retu
 **Review status:** Prediction and core explanation correct. Run the snippet locally and record the actual output to complete the evidence.
 ### 2B. My implementation
 
+**My original code (as submitted):**
+
 ```js
-// TODO: implement calculateDiscountedPrice(price, discount)
+function calculateDiscountedPrice(price, discount) {
+  finalPrice = price - discount;
+  return finalPrice;
+}
+
+calculateDiscountedPrice(1000, 50);
 ```
 
-**Example runs / tests:**
+**Review:** The calculation and return are correct, but `finalPrice` must be declared. Without `const`, `let`, or `var`, this assignment can create an unintended global in non-strict mode and throws a `ReferenceError` in strict mode.
 
-TODO
+**Corrected implementation:**
 
-**Explanation of parameters, arguments and return value:**
+```js
+function calculateDiscountedPrice(price, discount) {
+  const finalPrice = price - discount;
+  return finalPrice;
+}
+```
 
-TODO
+**Requested test cases:**
+
+```js
+console.log(calculateDiscountedPrice(1000, 200)); // 800
+console.log(calculateDiscountedPrice(500, 50));   // 450
+```
+
+**Expected caller output:**
+
+```text
+800
+450
+```
+
+**Learner's explanation (as submitted):**
+
+> parameters = price, discount  
+> arguments = 1000, 50  
+> because we don't want to print the value rather return the value
+
+**Mentor review:**
+- Parameters: `price` and `discount` — correct.
+- Arguments: `1000` and `50` in the learner's example call — correct. For the assignment's first requested test, the arguments should be `1000` and `200`.
+- Return: the function sends its calculated value back to the caller. The caller can then store it, pass it to another function, or print it. Returning and printing are not opposites: `console.log(calculateDiscountedPrice(...))` returns the value from the function and then prints it at the call site.
+
+**Execution evidence:** The learner supplied a function call without logging or storing its returned value. Actual local Node.js test output has not yet been reported.
+
+**Review status:** Calculation, parameters, arguments and return concept are understood. Correct the missing `const`, then run both requested tests and record their output.
 
 ## Task 3 — Synchronous versus asynchronous execution
 
