@@ -9,7 +9,7 @@ Update this file after each session. Mark a day complete only after attempting t
 | Day | Topic | Status | Confidence (1–5) | Evidence / commit | Revision needed |
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
-| 2 | Execution context: declaration vs invocation | 🟡 | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Next: Call Stack and nested function execution |
+| 2 | Execution contexts + Call Stack | 🟡 | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Continue with scope/lexical environments; practice fresh stack trace |
 | 3 | Async engineering | ⬜ | — | — | — |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
@@ -130,3 +130,11 @@ Saurav reported that he could not currently answer any question in the original 
 - **Next:** Teach the Call Stack using one nested-function example, then let the learner trace the push/pop sequence.
 - **Status:** In progress; declaration vs invocation checkpoint passed, broader execution model not yet covered.
 - **GitHub evidence:** [Day 2 lesson notes](DAILY-LESSONS/day-02-execution-contexts.md).
+
+
+## Day 2 learning evidence — 2026-12-30
+- **Understood:** declaration vs invocation; a function execution context is created when a function is invoked; nested function calls follow LIFO; after a nested function returns, the caller resumes at the next statement.
+- **Learner evidence:** correctly explained why `first()` resumes after `second()`; correctly traced `alpha -> beta -> gamma` to output A, C, E, D, B and explained the stack progression.
+- **Status:** In progress; scope, lexical environments, and hoisting have not yet been taught.
+- **Next:** Use a fresh stack-tracing snippet, then begin scope and lexical environment gradually.
+- **GitHub lesson:** [Day 2 execution-context and call-stack notes](DAILY-LESSONS/day-02-execution-contexts.md).
