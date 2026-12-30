@@ -176,3 +176,9 @@ Saurav reported that he could not currently answer any question in the original 
 - **Learner evidence:** Correctly predicted `Digital`, `Digital`, `Kaiser` for nested `department()` / `employee()` code.
 - **Refinement:** Initially explained the innermost lookup as reaching the global scope. Clarified that lexical lookup searches the function's defining (enclosing) scope first, so `employee()` finds `company = "Digital"` in `department()`.
 - **Status:** Shadowing checkpoint passed with explanation corrected. Hoisting and final independent execution trace remain before Day 2 can be marked complete.
+
+
+## Day 2 hoisting learning evidence — 2026-12-30
+- **Learner evidence:** Correctly predicted that reading `var a` before its assignment gives `undefined`, while reading `let b` before initialization throws `ReferenceError`; correctly named the TDZ and the different declaration behavior.
+- **Refinement:** Clarified that an uncaught error stops the current script at the failing statement. The later assignment and log statements do not execute; therefore the actual output is `undefined`, followed by the ReferenceError.
+- **Status:** Hoisting checkpoint passed with a small execution-flow correction. Day 2 remains in progress pending a fresh independent combined trace.
