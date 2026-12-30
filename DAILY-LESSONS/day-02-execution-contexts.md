@@ -374,3 +374,47 @@ Because the error is uncaught, execution of the current script stops at `console
 **Evaluation:** The declaration/initialization distinction is understood. Reinforce the consequence of an uncaught runtime error: subsequent statements in that execution path do not run.
 
 **Remaining before Day 2 completion:** one independent combined execution trace involving scope, shadowing, hoisting, and nested calls.
+
+
+## Day 2 final challenge — hoisting, shadowing, and lexical definition — 2026-12-30
+
+Challenge:
+
+```js
+let company = "Kaiser";
+
+function department() {
+  console.log("1:", company);
+  var company = "Digital";
+  employee();
+  console.log("3:", company);
+}
+
+function employee() {
+  console.log("2:", company);
+}
+
+department();
+console.log("4:", company);
+```
+
+**Correct output:**
+
+```text
+1: undefined
+2: Kaiser
+3: Digital
+4: Kaiser
+```
+
+**Learner attempt:** Predicted the first log as `Kaiser` and the employee log as `Digital`. Correctly reasoned that `department()` calls `employee()` and resumes after `employee()` returns. Did not include the final global log.
+
+**Corrections:**
+1. `var company` is function-scoped and its binding is initialized to `undefined` when the `department()` execution context is set up. It shadows the global `company` throughout `department()`, including before the assignment line. Thus log 1 prints `undefined`.
+2. `employee()` was defined in the global scope, not inside `department()`. Lexical lookup follows the function's definition location, not its call site. Therefore it resolves the global `company` and prints `Kaiser`, not the department-local `Digital`.
+3. Log 3 reads the department-local variable after it has been assigned `Digital`.
+4. Log 4 runs in global scope and prints the unchanged global `Kaiser`.
+
+**Evaluation:** Call-stack tracing is sound for this nested call. The key remaining gaps are the effect of function-scoped `var` hoisting on the entire function and the distinction between lexical definition scope and dynamic call location.
+
+**Day 2 status:** Not complete yet. Re-teach and retest these two distinctions with one smaller example before marking the day complete.
