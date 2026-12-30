@@ -9,7 +9,7 @@ Update this file after each session. Mark a day complete only after attempting t
 | Day | Topic | Status | Confidence (1–5) | Evidence / commit | Revision needed |
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
-| 2 | Execution contexts + Call Stack | 🟡 | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Continue with scope/lexical environments; practice fresh stack trace |
+| 2 | Execution contexts, Call Stack + scope | 🟡 | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Continue block scope and lexical lookup; then hoisting |
 | 3 | Async engineering | ⬜ | — | — | — |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
@@ -138,3 +138,10 @@ Saurav reported that he could not currently answer any question in the original 
 - **Status:** In progress; scope, lexical environments, and hoisting have not yet been taught.
 - **Next:** Use a fresh stack-tracing snippet, then begin scope and lexical environment gradually.
 - **GitHub lesson:** [Day 2 execution-context and call-stack notes](DAILY-LESSONS/day-02-execution-contexts.md).
+
+
+## Day 2 scope learning evidence — 2026-12-30
+- **Understood:** global variables can be read inside a function; function-local variables can be read inside that function; global code cannot directly read the function's local variable.
+- **Learner response:** correctly predicted three console outputs followed by ReferenceError for accessing the local `name` from global code.
+- **Refinement taught:** lexical scope determines identifier accessibility based on declaration location. Execution contexts manage running code and call-stack activity; scope answers where identifiers can be accessed.
+- **Next:** teach block scope (`let`/`const` vs `var`) and lexical lookup using one small example, then hoisting if the learner is ready.
