@@ -8,7 +8,7 @@ Update this file after each session. Mark a day complete only after attempting t
 
 | Day | Topic | Status | Confidence (1–5) | Evidence / commit | Revision needed |
 |---:|---|---|---:|---|---|
-| 1 | JavaScript foundations + async/await | 🟡 | 3 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Await pauses current async function; caller continues before awaited work resumes |
+| 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
 | 2 | JavaScript execution model | ⬜ | — | — | — |
 | 3 | Async engineering | ⬜ | — | — | — |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
@@ -117,7 +117,8 @@ Saurav reported that he could not currently answer any question in the original 
 ## Day 1 learning evidence — 2026-12-30
 - **Understood with practice:** variables and reuse; strings/numbers/booleans/arrays/objects; function parameters vs arguments; return exits the current function invocation; Promise pending/fulfilled/rejected states and first-settlement-wins.
 - **Needs reinforcement:** synchronous vs asynchronous execution; timers and the event loop; how await pauses only the current async function while caller code continues; return value vs console output.
-- **Current lesson status:** In progress. The learner predicted the async/await output as C, A, B, result, D; corrected explanation is C, A, D, B (assuming fetchData resolves later and doesn't log). Do not mark lesson complete until this is explained back and a small exercise is attempted.
-- **Confidence:** formative estimate 3/5 for the overall lesson; varies by concept. This is not a standardized score.
-- **Next step:** Ask one small question: why does D execute before B? Give the hint that only getData pauses at await.
+- **Current lesson status:** Complete. The learner initially predicted C, A, B, result, D; after explanation, correctly identified that only the current async function pauses at await, not the entire application.
+- **Final checkpoint:** Answered B correctly and explained that await pauses until the Promise resolves. Refinement for later: rejected Promises also resume the async function by throwing at the await expression unless handled.
+- **Confidence:** formative estimate 4/5 for the guided Day 1 concepts; event-loop details and rejection behavior remain revision targets. This is not a standardized score.
+- **Next step:** Day 2 introduces execution contexts, scope, lexical environments, and the call stack. Briefly revisit await/rejection during spaced recall.
 - **GitHub evidence:** [Day 1 lesson notes](DAILY-LESSONS/day-01-foundations-async-await.md).
