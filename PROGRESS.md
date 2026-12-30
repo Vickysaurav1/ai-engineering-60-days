@@ -9,7 +9,7 @@ Update this file after each session. Mark a day complete only after attempting t
 | Day | Topic | Status | Confidence (1–5) | Evidence / commit | Revision needed |
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
-| 2 | JavaScript execution model | ⬜ | — | — | — |
+| 2 | Execution context: declaration vs invocation | 🟡 | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Next: Call Stack and nested function execution |
 | 3 | Async engineering | ⬜ | — | — | — |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
@@ -122,3 +122,11 @@ Saurav reported that he could not currently answer any question in the original 
 - **Confidence:** formative estimate 4/5 for the guided Day 1 concepts; event-loop details and rejection behavior remain revision targets. This is not a standardized score.
 - **Next step:** Day 2 introduces execution contexts, scope, lexical environments, and the call stack. Briefly revisit await/rejection during spaced recall.
 - **GitHub evidence:** [Day 1 lesson notes](DAILY-LESSONS/day-01-foundations-async-await.md).
+
+
+## Day 2 learning evidence — 2026-12-30
+- **Understood:** A function declaration makes the function available through a binding; its body does not execute just because the declaration is encountered. Calling the function creates a Function Execution Context for that invocation.
+- **Learner response:** Correctly chose that the Function Execution Context is created at invocation and explained that the global context makes the function available for execution.
+- **Next:** Teach the Call Stack using one nested-function example, then let the learner trace the push/pop sequence.
+- **Status:** In progress; declaration vs invocation checkpoint passed, broader execution model not yet covered.
+- **GitHub evidence:** [Day 2 lesson notes](DAILY-LESSONS/day-02-execution-contexts.md).
