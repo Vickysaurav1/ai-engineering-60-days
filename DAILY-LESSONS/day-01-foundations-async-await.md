@@ -1,6 +1,6 @@
 # Day 01 — Foundations: variables, types, functions, Promises, and async/await
 
-**Status:** In progress  
+**Status:** Complete  
 **Objective:** Rebuild core JavaScript confidence and begin understanding how asynchronous work is scheduled.  
 **Approach:** One idea at a time. This is guided learning, not an exam. Saying “I don't know yet” is completely acceptable.
 
@@ -157,12 +157,11 @@ The important detail: after `getData()` reaches `await`, its remaining body paus
 
 `return result` sends a value back through the Promise returned by `getData()`; it does not print the value.
 
-**Learner evidence:** Saurav predicted `C, A, B, result, D`. He recognized that C and A happen first but needs to strengthen the mental model of the paused async function and the caller continuing. This topic remains open; do not mark Day 1 complete.
+**Learner evidence:** Saurav initially predicted `C, A, B, result, D`. After explanation and a final checkpoint, he correctly identified that only the current async function pauses at `await`, not the entire application. His wording was that `await` pauses until the Promise is resolved. Refine this next: a Promise can fulfil or reject; on rejection, the async function resumes by throwing at the `await` expression unless the error is handled. The core pause/resume model is now understood.
 
-## Next tiny step
+## Final checkpoint — completed
 
-Explain in one or two sentences: **Why does `D` print before `B`?**  
-Hint: after the `await`, which part pauses—the whole program or just `getData()`?
+Saurav answered **B: only the remaining execution of the current async function is paused**. He explained that `await` pauses until the Promise resolves. This demonstrates the central idea. Precision to reinforce later: await continues after either fulfilment or rejection; rejection is thrown at the await point and can be caught with `try/catch`.
 
 ## Recap
 
@@ -177,4 +176,4 @@ Hint: after the `await`, which part pauses—the whole program or just `getData(
 
 `learn(day-01): rebuild JavaScript foundations and async mental model`
 
-This note records the lesson and learner feedback. The learner's own exercise code has not yet been submitted or committed.
+Day 1 is complete based on the guided checks and the final correct explanation of what `await` pauses. The separate independent exercise to add a result log was not submitted. No learner-authored exercise code was committed.
