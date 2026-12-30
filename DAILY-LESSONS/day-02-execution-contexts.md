@@ -418,3 +418,33 @@ console.log("4:", company);
 **Evaluation:** Call-stack tracing is sound for this nested call. The key remaining gaps are the effect of function-scoped `var` hoisting on the entire function and the distinction between lexical definition scope and dynamic call location.
 
 **Day 2 status:** Not complete yet. Re-teach and retest these two distinctions with one smaller example before marking the day complete.
+
+
+## Reinforcement — function-scoped var shadows global before assignment — 2026-12-30
+
+Example:
+
+```js
+let value = "Global";
+
+function test() {
+  console.log(value);
+  var value = "Local";
+}
+
+test();
+console.log(value);
+```
+
+**Correct output:**
+
+```text
+undefined
+Global
+```
+
+**Learner attempt:** Answered `Local, global`.
+
+**Correction:** The local `var value` binding belongs to the entire function and is initialized to `undefined` during the function environment setup. It shadows the global `value` from the start of the function. The first log occurs before the assignment and therefore prints `undefined`. The assignment then sets the local variable to `"Local"`. After the function returns, global code reads the unchanged global binding and prints `"Global"`.
+
+**Learning need:** Continue focused repetition of function-scoped `var` hoisting and shadowing before advancing. The learner is mixing up declaration availability, initialization, assignment timing, and which binding name resolution selects.
