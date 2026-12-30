@@ -476,3 +476,51 @@ travel();
 **Refinement:** The decisive detail is that `showCity` is defined in global scope. Its lexical scope chain is determined at its definition, so its lookup for `city` reaches the global binding `"Pune"`. Calling it from `travel()` does not add `travel`'s local environment to `showCity`'s lexical scope chain. The local `"Mumbai"` belongs to `travel` and is not visible to `showCity`.
 
 **Evaluation:** Correct output and partially correct explanation; learner recognizes scope separation. Reinforce the precise rule: scope follows function definition location, not call site.
+
+
+## Final Day 2 independent reinforcement — 2026-12-30
+
+Example:
+
+```js
+let status = "Ready";
+
+function check() {
+  console.log(status);
+  var status = "Running";
+  console.log(status);
+}
+
+check();
+console.log(status);
+```
+
+**Learner answer:** Correctly predicted `undefined`, `Running`, `Ready`.
+
+**Explanation confirmed:**
+- The local function-scoped `var status` shadows the global `status` throughout `check()`.
+- Its local binding is initialized to `undefined` before function-body execution reaches the assignment.
+- The assignment changes the local variable to `"Running"`.
+- The global binding remains `"Ready"` after the function returns.
+
+**Assessment:** Correct independent answer. This demonstrates the learner can now apply function-scoped `var` hoisting and shadowing to a fresh example, including the distinction between local and global bindings.
+
+## Day 2 completion summary — 2026-12-30
+
+**Status: Complete.** Saurav has worked through and practised:
+- Execution Context: conceptual creation and execution phases; declaration vs invocation.
+- Call Stack: LIFO order and nested function return/resumption.
+- Scope: global, function and block scope.
+- `var` vs `let` / `const`, including function scope vs block scope.
+- Lexical scope and scope-chain lookup.
+- Variable shadowing.
+- Hoisting, `undefined`, and the Temporal Dead Zone.
+- Function definition scope vs call-site scope.
+
+**Evidence-based strengths:** Correctly traced nested calls; correctly identified block-scope behavior in the follow-up; correctly predicted lexical-scope output for a globally defined function called from another function; and correctly predicted the final fresh `var` hoisting exercise.
+
+**Revision targets for spaced recall:** In a fresh code trace, first identify which lexical binding is selected, then its initialization state, then the exact point at which an uncaught exception stops execution. In particular, keep reinforcing that a function's scope chain follows its definition location, not its caller.
+
+**Confidence:** 4/5 (formative estimate, not a standardized score). The concepts have been learned through guided examples and several independent checks; a little more spaced practice is appropriate.
+
+**Next lesson:** Day 3 — asynchronous JavaScript engineering / event loop foundations, building on Day 1's Promise and async/await learning.
