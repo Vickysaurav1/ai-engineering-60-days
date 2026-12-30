@@ -108,3 +108,7 @@ _Add the misconception, correction, and a small example._
 ## Questions to revisit
 
 _Add questions and answers after spaced revision._
+
+
+## Starting-point note — 2026-12-30
+Saurav reported that he could not currently answer any question in the original baseline assessment. This is not a failure or a judgment of his ability. The original assessment is diagnostic material only, not a gate. Start with a supportive, conversational, one-small-concept-at-a-time approach. Rebuild fundamentals from first principles and track progress through explanations, tiny exercises, code that Saurav can explain, and bugs he can debug. Do not assume recall from years of experience. Accept "I don't know" as useful diagnostic input. See the daily coach instructions for the revised pacing.
