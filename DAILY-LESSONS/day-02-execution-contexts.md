@@ -343,3 +343,34 @@ Kaiser
 **Evaluation:** Output correct; explanation refined. Shadowing is the inner declaration taking precedence for lookup within its scope. The outer binding is not changed.
 
 **Next:** Hoisting, then an independent combined execution trace.
+
+
+## Hoisting checkpoint — 2026-12-30
+
+Example:
+
+```js
+console.log(a);
+console.log(b);
+
+var a = 10;
+let b = 20;
+
+console.log(a);
+console.log(b);
+```
+
+**Learner response:** Saurav correctly identified that `a` initially prints `undefined` and that accessing `b` throws a `ReferenceError` due to the Temporal Dead Zone. He correctly attributed the different behavior to `var` versus `let`.
+
+**Important correction:** The actual execution output is only:
+
+```text
+undefined
+ReferenceError
+```
+
+Because the error is uncaught, execution of the current script stops at `console.log(b)`. The later assignments and log statements are never executed. They are not additional output after the error.
+
+**Evaluation:** The declaration/initialization distinction is understood. Reinforce the consequence of an uncaught runtime error: subsequent statements in that execution path do not run.
+
+**Remaining before Day 2 completion:** one independent combined execution trace involving scope, shadowing, hoisting, and nested calls.
