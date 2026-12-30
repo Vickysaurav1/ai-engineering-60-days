@@ -304,3 +304,42 @@ console.log(city);
 **Learner response:** Saurav correctly answered that the inner function can print `Pune`, the global statement cannot, and explained that a child function can access its parent's and further enclosing scopes' bindings, while a parent cannot access a child's local bindings.
 
 **Evaluation:** Correct. This confirms the direction of lexical scope-chain lookup for this pattern. Keep practicing with shadowing and block-scope examples later.
+
+
+## Variable shadowing checkpoint — 2026-12-30
+
+Example:
+
+```js
+let company = "Kaiser";
+
+function department() {
+  let company = "Digital";
+
+  function employee() {
+    console.log(company);
+  }
+
+  employee();
+  console.log(company);
+}
+
+department();
+console.log(company);
+```
+
+**Expected output:**
+
+```text
+Digital
+Digital
+Kaiser
+```
+
+**Learner response:** Saurav correctly gave all three outputs. His initial explanation mistakenly suggested that `employee()` would resolve `company` from the global scope.
+
+**Correction:** `employee` is lexically defined inside `department`, so its lookup goes from its own scope to the enclosing `department` scope first. It finds `company = "Digital"` there and stops. The second log also reads the department-local value. The final global log reads `"Kaiser"`.
+
+**Evaluation:** Output correct; explanation refined. Shadowing is the inner declaration taking precedence for lookup within its scope. The outer binding is not changed.
+
+**Next:** Hoisting, then an independent combined execution trace.
