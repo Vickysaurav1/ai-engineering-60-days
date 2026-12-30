@@ -245,3 +245,36 @@ test();
 **Explanation:** `var` is scoped to the surrounding function, while `let` is scoped to the `if` block. The error occurs when execution tries to resolve `b` outside its block.
 
 **Status:** The learner identified the correct accessible variable. Continue reinforcing the boundary with examples; do not yet infer mastery of all hoisting or scope behavior.
+
+
+## Scope-chain checkpoint — inner scope can read outward, not inward
+
+Example:
+
+```js
+let company = "Kaiser Permanente";
+
+function department() {
+  let team = "Digital";
+
+  function introduce() {
+    console.log(team);
+    console.log(company);
+  }
+
+  introduce();
+}
+
+department();
+console.log(team); // ReferenceError
+```
+
+Inside `introduce()`, JavaScript looks for `team` in the current scope, finds it in the enclosing `department()` scope, and can also find `company` in the global scope. The call to `department()` prints `Digital` and `Kaiser Permanente`.
+
+After `department()` finishes, the final global `console.log(team)` does **not** print `Digital`. It throws a `ReferenceError`, because `team` is local to `department()` and is not visible from the global scope.
+
+**Golden rule:** Inner scopes can look outward through their scope chain. Outer scopes cannot look inward into variables declared inside a nested function.
+
+**Learner evidence:** Saurav initially predicted that the final global `console.log(team)` would print `Digital`. We corrected the direction of lookup and clarified that a nested function can read an enclosing binding, but the enclosing/global code cannot read the nested function's local binding.
+
+**Next practice:** Trace a new example where an inner function reads an outer variable and the outer function attempts to read an inner variable. Revisit this rule before hoisting.
