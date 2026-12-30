@@ -278,3 +278,29 @@ After `department()` finishes, the final global `console.log(team)` does **not**
 **Learner evidence:** Saurav initially predicted that the final global `console.log(team)` would print `Digital`. We corrected the direction of lookup and clarified that a nested function can read an enclosing binding, but the enclosing/global code cannot read the nested function's local binding.
 
 **Next practice:** Trace a new example where an inner function reads an outer variable and the outer function attempts to read an inner variable. Revisit this rule before hoisting.
+
+
+## Scope-chain reinforcement — learner answers correctly
+
+Example:
+
+```js
+function outer() {
+  let city = "Pune";
+
+  function inner() {
+    console.log(city);
+  }
+
+  inner();
+}
+
+outer();
+console.log(city);
+```
+
+**Expected behavior:** The call to `inner()` prints `Pune`. The final global `console.log(city)` throws a `ReferenceError` because `city` is local to `outer()`.
+
+**Learner response:** Saurav correctly answered that the inner function can print `Pune`, the global statement cannot, and explained that a child function can access its parent's and further enclosing scopes' bindings, while a parent cannot access a child's local bindings.
+
+**Evaluation:** Correct. This confirms the direction of lexical scope-chain lookup for this pattern. Keep practicing with shadowing and block-scope examples later.
