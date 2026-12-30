@@ -448,3 +448,31 @@ Global
 **Correction:** The local `var value` binding belongs to the entire function and is initialized to `undefined` during the function environment setup. It shadows the global `value` from the start of the function. The first log occurs before the assignment and therefore prints `undefined`. The assignment then sets the local variable to `"Local"`. After the function returns, global code reads the unchanged global binding and prints `"Global"`.
 
 **Learning need:** Continue focused repetition of function-scoped `var` hoisting and shadowing before advancing. The learner is mixing up declaration availability, initialization, assignment timing, and which binding name resolution selects.
+
+
+## Lexical scope final check — function definition vs call site — 2026-12-30
+
+Example:
+
+```js
+let city = "Pune";
+
+function showCity() {
+  console.log(city);
+}
+
+function travel() {
+  let city = "Mumbai";
+  showCity();
+}
+
+travel();
+```
+
+**Expected output:** `Pune`.
+
+**Learner response:** Saurav correctly predicted Pune and explained that the functions have different scopes.
+
+**Refinement:** The decisive detail is that `showCity` is defined in global scope. Its lexical scope chain is determined at its definition, so its lookup for `city` reaches the global binding `"Pune"`. Calling it from `travel()` does not add `travel`'s local environment to `showCity`'s lexical scope chain. The local `"Mumbai"` belongs to `travel` and is not visible to `showCity`.
+
+**Evaluation:** Correct output and partially correct explanation; learner recognizes scope separation. Reinforce the precise rule: scope follows function definition location, not call site.
