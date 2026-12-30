@@ -9,7 +9,7 @@ Update this file after each session. Mark a day complete only after attempting t
 | Day | Topic | Status | Confidence (1–5) | Evidence / commit | Revision needed |
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
-| 2 | Execution contexts, Call Stack + scope | 🟡 | 3 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Revisit var (function-scoped) vs let/const (block-scoped); then lexical lookup |
+| 2 | Execution contexts, Call Stack + scope | 🟡 | 3 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Reinforce var vs let/const boundaries; next lexical lookup and hoisting |
 | 3 | Async engineering | ⬜ | — | — | — |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
@@ -152,3 +152,8 @@ Saurav reported that he could not currently answer any question in the original 
 - **Correction:** `let` and `const` are block-scoped; `var` is function-scoped (or top-level global-scoped in a classic script), so it is not confined by an `if` block.
 - **Actual result:** `console.log(role)` prints `Engineer`; `console.log(company)` throws `ReferenceError`.
 - **Next:** Reinforce the difference using a function scope and a loop; then continue to lexical lookup and hoisting.
+
+
+## Day 2 additional scope practice — 2026-12-30
+- Saurav correctly identified that only `a` is accessible after the `if` block in a function: `var a` is function-scoped; `let b` is block-scoped. Actual execution prints 10, then throws ReferenceError when attempting to read b.
+- Continue with examples involving nested blocks and loops to reinforce boundaries before hoisting.
