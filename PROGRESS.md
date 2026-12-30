@@ -189,3 +189,10 @@ Saurav reported that he could not currently answer any question in the original 
 - **Misconceptions identified:** Expected the first read inside `department()` to see the global binding, overlooking that the local `var company` shadows it throughout the function and is initially `undefined`. Also expected globally defined `employee()` to read the caller's local binding; clarified that lexical scope follows where the function is defined, not where it is called.
 - **Correct output:** `1: undefined`, `2: Kaiser`, `3: Digital`, `4: Kaiser`.
 - **Status:** Day 2 remains in progress. Re-teach and retest function-scoped `var` hoisting and lexical definition scope using a smaller example before completion.
+
+
+## Day 2 focused reinforcement — 2026-12-30
+- **Exercise:** A global `let value = "Global"` and a function-local `var value = "Local"`, with a read before the local assignment.
+- **Learner attempt:** Predicted `Local`, then `Global`.
+- **Correction:** Actual output is `undefined`, then `Global`. The function-local `var` binding shadows the global binding throughout the function and is initialized to `undefined` before execution reaches the assignment.
+- **Current learning target:** Separate (1) which binding is resolved, (2) when that binding is initialized, and (3) when an assignment changes its value. Do not mark Day 2 complete until this pattern and lexical lookup based on function-definition location are demonstrated independently.
