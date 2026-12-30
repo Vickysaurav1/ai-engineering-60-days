@@ -196,3 +196,27 @@ The final `console.log(name)` throws a `ReferenceError` because `name` is not in
 **Important refinement:** Scope is determined by where identifiers are declared in the source code (lexical scope), not merely by whether an execution context remains on the call stack. An execution context is an execution-time mechanism; scope determines where a name can be accessed. A function's local bindings are not visible to its caller unless they are deliberately exposed, for example by returning a value.
 
 **Evaluation:** Strong understanding of global vs function scope. Continue with block scope and lexical lookup before moving on to hoisting.
+
+
+## Scope checkpoint — block scope and var
+
+Example:
+
+```js
+if (true) {
+  let company = "Kaiser Permanente";
+  var role = "Engineer";
+}
+
+console.log(role);
+console.log(company);
+```
+
+The first statement prints `Engineer`. The second statement throws a `ReferenceError` because `company` is not defined in the outer scope.
+
+- `let` and `const` are block-scoped: they are accessible only inside the enclosing `{ ... }` block.
+- `var` is function-scoped (or global-scoped when declared at the top level of a classic script), not block-scoped. An `if` block does not create a new function scope, so `role` remains accessible after the block.
+
+**Learner evidence:** Saurav initially predicted both variables would be inaccessible outside the `if` block. This reveals a specific gap around `var` versus `let`/ `const`. We corrected the rule and walked through the actual output: `Engineer`, followed by a `ReferenceError` at `company`.
+
+**Next practice:** Compare the same declarations inside a function, then compare `var` with `let` inside a loop. Explain which scope each variable belongs to.
