@@ -18,8 +18,6 @@ This is a conceptual model. The ECMAScript specification describes execution con
 
 ## Function declaration vs invocation
 
-Consider:
-
 ```js
 function calculate() {
   let a = 10;
@@ -46,31 +44,120 @@ His explanation: when JavaScript reaches the invocation point, it starts executi
 
 **Evaluation:** Correct understanding of this distinction. Refined terminology: during creation, JavaScript creates and initializes the function binding in the surrounding environment; on invocation, a new Function Execution Context is created.
 
-## Next concept
+## The Call Stack
 
-The next lesson step is the **Call Stack**: how JavaScript tracks nested function calls and knows which function should resume after another function returns.
+The Call Stack tracks active function invocations. It follows **LIFO (Last In, First Out)**: the most recently called function is the first one to finish and be removed.
 
-## Knowledge checkpoint completed
+```js
+function first() {
+  console.log("First started");
+  second();
+  console.log("First finished");
+}
+
+function second() {
+  console.log("Second started");
+}
+
+first();
+```
+
+When `second()` is called, its execution context is pushed above `first()`. When `second()` finishes, its context is removed and `first()` resumes at the statement immediately after the call.
+
+A nested example:
+
+```js
+function alpha() {
+  console.log("A");
+  beta();
+  console.log("B");
+}
+
+function beta() {
+  console.log("C");
+  gamma();
+  console.log("D");
+}
+
+function gamma() {
+  console.log("E");
+}
+
+alpha();
+```
+
+Output:
+
+```text
+A
+C
+E
+D
+B
+```
+
+Stack progression (top first):
+
+```text
+[alpha]
+[Global]
+
+[beta]
+[alpha]
+[Global]
+
+[gamma]
+[beta]
+[alpha]
+[Global]
+
+[beta]       // gamma returned
+[alpha]
+[Global]
+
+[alpha]      // beta returned
+[Global]
+
+[Global]     // alpha returned
+```
+
+The Global Execution Context is the bottom of this simplified stack illustration. Each function invocation adds its own Function Execution Context above it.
+
+## Learner response and feedback
+
+Saurav correctly answered that `first()` resumes after `second()` returns. He explained that `second()` was invoked in the middle of `first()`, and when the nested function finishes, the caller resumes.
+
+He then correctly predicted the nested `alpha -> beta -> gamma` example as:
+
+```text
+A
+C
+E
+D
+B
+```
+
+His explanation correctly traced the stack: global context exists below; `alpha` calls `beta`; `beta` calls `gamma`; `gamma` returns, then `beta` resumes; after `beta` returns, `alpha` resumes.
+
+**Evaluation:** Strong evidence that LIFO and nested-call resumption are understood. Continue reinforcing that a caller resumes at the next statement after the call, not from its beginning.
+
+## Knowledge checkpoint completed so far
 
 - [x] Identified that a function declaration does not execute the function body.
 - [x] Identified that invocation creates a Function Execution Context.
-- [ ] Explain the Call Stack with a nested function example.
-- [ ] Trace a complete example from global code into nested functions and back.
+- [x] Explained that the caller resumes when a nested call returns.
+- [x] Traced a three-level nested call sequence correctly.
+- [ ] Explain the Call Stack with a fresh example independently.
+- [ ] Continue to scope, lexical environments, and variable lookup.
 
 ## Recap
 
 - Declaration: makes the function available through a binding.
-- Invocation: calls the function.
-- Function Execution Context: created for a function invocation.
-- The function body runs in that function's execution context.
+- Invocation: calls the function and creates a Function Execution Context.
+- Call Stack: tracks active invocations.
+- LIFO: last function called is the first one to finish.
+- When a nested function returns, its caller resumes at the next statement after the call.
 
 ## GitHub commit suggestion
 
-`learn(day-02): distinguish function declaration and invocation`
-
-
-## Call Stack checkpoint — learner response
-
-Saurav correctly chose **B: `first()` resumes** after `second()` completes. His reasoning: `second()` was invoked from inside `first()` while `first()` was in progress; once `second()` finishes, `first()` resumes.
-
-Refinement: the call stack follows LIFO (Last In, First Out). The `second()` call is pushed above `first()`; when `second()` returns, its stack frame is popped, revealing `first()` again. Execution continues at the statement immediately after the `second()` call, not from the start of `first()`.
+`learn(day-02): trace nested function calls with the call stack`
