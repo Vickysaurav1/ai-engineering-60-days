@@ -182,3 +182,36 @@ TODO
 - [ ] I explained mismatches in my own words.
 - [ ] I implemented the functions myself.
 - [ ] I can explain every line of my implementation.
+
+
+### Task 1 — Additional type-coercion and evaluation-order check
+
+**Challenge expressions:**
+
+```js
+console.log("10" + 5 + 2);
+console.log("10" - 5 + 2);
+console.log(10 + 5 + "2");
+```
+
+**Saurav's predictions:** `1052`, `7`, `152`.
+
+**Review:** All three predictions are correct.
+
+**Expected values and types:**
+
+| Expression | Expected value | Result type |
+|---|---|---|
+| `"10" + 5 + 2` | `"1052"` | `string` |
+| `"10" - 5 + 2` | `7` | `number` |
+| `10 + 5 + "2"` | `"152"` | `string` |
+
+**Reasoning:**
+- Expressions are evaluated left to right.
+- In the first expression, the first `+` concatenates to create `"105"`, then the next `+` concatenates to create `"1052"`.
+- In the second expression, `-` coerces `"10"` to the number `10`; subtraction gives `5`, then numeric addition gives `7`.
+- In the third expression, numeric addition gives `15`, then `15 + "2"` concatenates to `"152"`.
+
+**Evidence note:** These are confirmed correct predictions. Actual local Node.js execution output has not yet been reported.
+
+**Task 1 review status:** Conceptual follow-up passed. Initial `"12" + 8` prediction was corrected through review; the learner then correctly handled all three left-to-right coercion examples. Run the snippets locally and record actual output to finish the evidence.
