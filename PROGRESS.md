@@ -9,7 +9,7 @@ Update this file after each session. Mark a day complete only after attempting t
 | Day | Topic | Status | Confidence (1–5) | Evidence / commit | Revision needed |
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
-| 2 | Execution contexts, Call Stack + scope | 🟡 | 3 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Revisit one-way scope-chain lookup and var vs let/const; hoisting later |
+| 2 | Execution contexts, Call Stack + scope | 🟡 | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Reinforce var vs let/const and lexical scope with shadowing; then hoisting |
 | 3 | Async engineering | ⬜ | — | — | — |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
@@ -164,3 +164,9 @@ Saurav reported that he could not currently answer any question in the original 
 - **Correction:** The inner `introduce()` can read `team` from its enclosing `department()` scope. Global code cannot read `team`, because that variable is local to `department()`; the final statement throws `ReferenceError`.
 - **Core rule:** Scope-chain lookup goes from the current scope outward to enclosing scopes. It does not allow an outer scope to inspect the local variables of its inner functions.
 - **Next:** Revisit with one fresh code trace, then gradually continue with lexical scope and hoisting.
+
+
+## Day 2 scope-chain reinforcement — 2026-12-30
+- **Learner evidence:** Correctly predicted that `inner()` prints Pune but global `console.log(city)` throws ReferenceError. Explained that a child function can access parent and further enclosing scope bindings, while a parent cannot access child-local bindings.
+- **Assessment:** Scope-chain direction understood for this pattern. Continue reinforcing var/let/const boundaries and later test shadowing.
+- **Day 2 remains in progress:** lexical scope, hoisting, and a fresh independent execution trace remain.
