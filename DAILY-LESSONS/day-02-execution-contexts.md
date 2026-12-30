@@ -67,3 +67,10 @@ The next lesson step is the **Call Stack**: how JavaScript tracks nested functio
 ## GitHub commit suggestion
 
 `learn(day-02): distinguish function declaration and invocation`
+
+
+## Call Stack checkpoint — learner response
+
+Saurav correctly chose **B: `first()` resumes** after `second()` completes. His reasoning: `second()` was invoked from inside `first()` while `first()` was in progress; once `second()` finishes, `first()` resumes.
+
+Refinement: the call stack follows LIFO (Last In, First Out). The `second()` call is pushed above `first()`; when `second()` returns, its stack frame is popped, revealing `first()` again. Execution continues at the statement immediately after the `second()` call, not from the start of `first()`.
