@@ -9,7 +9,7 @@ Update this file after each session. Mark a day complete only after attempting t
 | Day | Topic | Status | Confidence (1–5) | Evidence / commit | Revision needed |
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
-| 2 | Execution contexts, Call Stack + scope | 🟡 | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Hoisting and independent combined execution trace still to complete |
+| 2 | Execution contexts, Call Stack + scope | 🟡 | 3 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Reinforce var hoisting/shadowing across the whole function and lexical scope based on function definition; retry final trace |
 | 3 | Async engineering | ⬜ | — | — | — |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
@@ -182,3 +182,10 @@ Saurav reported that he could not currently answer any question in the original 
 - **Learner evidence:** Correctly predicted that reading `var a` before its assignment gives `undefined`, while reading `let b` before initialization throws `ReferenceError`; correctly named the TDZ and the different declaration behavior.
 - **Refinement:** Clarified that an uncaught error stops the current script at the failing statement. The later assignment and log statements do not execute; therefore the actual output is `undefined`, followed by the ReferenceError.
 - **Status:** Hoisting checkpoint passed with a small execution-flow correction. Day 2 remains in progress pending a fresh independent combined trace.
+
+
+## Day 2 final-challenge evidence — 2026-12-30
+- **Learner evidence:** Correctly described the call-stack transition: `department()` calls `employee()`, then resumes after the nested call returns.
+- **Misconceptions identified:** Expected the first read inside `department()` to see the global binding, overlooking that the local `var company` shadows it throughout the function and is initially `undefined`. Also expected globally defined `employee()` to read the caller's local binding; clarified that lexical scope follows where the function is defined, not where it is called.
+- **Correct output:** `1: undefined`, `2: Kaiser`, `3: Digital`, `4: Kaiser`.
+- **Status:** Day 2 remains in progress. Re-teach and retest function-scoped `var` hoisting and lexical definition scope using a smaller example before completion.
