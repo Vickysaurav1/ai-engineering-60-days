@@ -196,3 +196,9 @@ Saurav reported that he could not currently answer any question in the original 
 - **Learner attempt:** Predicted `Local`, then `Global`.
 - **Correction:** Actual output is `undefined`, then `Global`. The function-local `var` binding shadows the global binding throughout the function and is initialized to `undefined` before execution reaches the assignment.
 - **Current learning target:** Separate (1) which binding is resolved, (2) when that binding is initialized, and (3) when an assignment changes its value. Do not mark Day 2 complete until this pattern and lexical lookup based on function-definition location are demonstrated independently.
+
+
+## Day 2 lexical-scope final check — 2026-12-30
+- **Learner evidence:** Correctly predicted that globally defined `showCity()` prints `Pune` when called inside `travel()`, even though `travel()` has its own local `city = "Mumbai"`.
+- **Refinement:** Explained that the decisive rule is lexical scope from the function's definition location, not its call site.
+- **Current assessment:** Output correct and scope separation recognized. The previous function-local `var` pre-assignment pattern still needs a fresh independent retry because the learner predicted `Local` instead of `undefined`. Day 2 is not complete until that hoisting/shadowing misconception is checked again and a short combined trace is passed.
