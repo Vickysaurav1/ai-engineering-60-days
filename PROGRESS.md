@@ -9,7 +9,7 @@ Update this file after each session. Mark a day complete only after attempting t
 | Day | Topic | Status | Confidence (1–5) | Evidence / commit | Revision needed |
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
-| 2 | Execution contexts, Call Stack + scope | 🟡 | 3 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Reinforce var hoisting/shadowing across the whole function and lexical scope based on function definition; retry final trace |
+| 2 | Execution contexts, Call Stack + scope | ✅ | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Spaced recall: separate binding lookup, initialization timing, and function-definition scope; reinforce error stopping execution |
 | 3 | Async engineering | ⬜ | — | — | — |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
@@ -202,3 +202,13 @@ Saurav reported that he could not currently answer any question in the original 
 - **Learner evidence:** Correctly predicted that globally defined `showCity()` prints `Pune` when called inside `travel()`, even though `travel()` has its own local `city = "Mumbai"`.
 - **Refinement:** Explained that the decisive rule is lexical scope from the function's definition location, not its call site.
 - **Current assessment:** Output correct and scope separation recognized. The previous function-local `var` pre-assignment pattern still needs a fresh independent retry because the learner predicted `Local` instead of `undefined`. Day 2 is not complete until that hoisting/shadowing misconception is checked again and a short combined trace is passed.
+
+
+## Day 2 completion evidence — 2026-12-30
+- **Status:** Complete after guided learning, targeted correction, and successful fresh independent reinforcement.
+- **Final independent check:** Correctly predicted `undefined`, `Running`, `Ready` for a function-local `var` shadowing a global `let`. Explained the local binding starts as `undefined`, is assigned `Running`, and leaves global `Ready` unchanged.
+- **Concepts covered:** Execution Context; function declaration vs invocation; Call Stack and LIFO; global/function/block scope; `var` vs `let`/`const`; lexical scope and scope chain; variable shadowing; hoisting; Temporal Dead Zone; lexical definition scope vs call-site scope.
+- **Revision targets:** In a fresh trace, identify binding resolution before initialization timing; remember that uncaught errors stop subsequent statements in the current script; keep reinforcing that lexical scope comes from where a function is defined, not where it is called.
+- **Confidence:** 4/5 formative estimate, based on exercises in this lesson (not a standardized test score).
+- **Next:** Day 3 — asynchronous JavaScript engineering and event loop foundations.
+- **GitHub lesson:** [Day 2 execution-context and scope notes](DAILY-LESSONS/day-02-execution-contexts.md).
