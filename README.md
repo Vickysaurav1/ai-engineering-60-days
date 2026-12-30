@@ -24,15 +24,17 @@ By the end of this journey, aim to:
 1. Read [ROADMAP.md](ROADMAP.md).
 2. Complete [the baseline assessment](assessments/baseline.md) without AI assistance on the first attempt.
 3. Use [the daily lesson template](templates/daily-lesson.md).
-4. Update [PROGRESS.md](PROGRESS.md) after every session.
-5. Keep implementation evidence in the relevant topic and project folders.
-6. Complete a weekly checkpoint and revise weak areas.
+4. Complete the relevant assignment in [ASSIGNMENTS/](ASSIGNMENTS/README.md) after each lesson.
+5. Update [PROGRESS.md](PROGRESS.md) after every session.
+6. Keep implementation evidence in the relevant topic and project folders.
+7. Complete a weekly checkpoint and revise weak areas.
 
 ## Repository map
 
 - `ROADMAP.md` — syllabus and phase outcomes.
 - `PROGRESS.md` — daily tracker, weekly checkpoints, and gap log.
 - `DAILY-LESSONS/` — lesson notes and exercises.
+- `ASSIGNMENTS/` — independent assignments for each completed learning day.
 - `FUNDAMENTALS/` — software engineering refreshers.
 - `LLM-ENGINEERING/` — model APIs and application patterns.
 - `RAG/` — retrieval and knowledge systems.
