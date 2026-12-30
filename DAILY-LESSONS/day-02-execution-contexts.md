@@ -161,3 +161,38 @@ His explanation correctly traced the stack: global context exists below; `alpha`
 ## GitHub commit suggestion
 
 `learn(day-02): trace nested function calls with the call stack`
+
+
+## Scope checkpoint — global vs function scope
+
+Example:
+
+```js
+let company = "Kaiser Permanente";
+
+function employee() {
+  let name = "Saurav";
+  console.log(company);
+  console.log(name);
+}
+
+employee();
+console.log(company);
+console.log(name);
+```
+
+The first three log statements output:
+
+```text
+Kaiser Permanente
+Saurav
+Kaiser Permanente
+```
+
+The final `console.log(name)` throws a `ReferenceError` because `name` is not in the scope chain available to the global code.
+
+**Learner evidence:** Saurav predicted the three values followed by an error, and correctly reasoned that `company` is globally accessible while `name` is local to `employee`.
+
+**Important refinement:** Scope is determined by where identifiers are declared in the source code (lexical scope), not merely by whether an execution context remains on the call stack. An execution context is an execution-time mechanism; scope determines where a name can be accessed. A function's local bindings are not visible to its caller unless they are deliberately exposed, for example by returning a value.
+
+**Evaluation:** Strong understanding of global vs function scope. Continue with block scope and lexical lookup before moving on to hoisting.
