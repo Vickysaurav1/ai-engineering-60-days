@@ -35,6 +35,7 @@ By the end of this journey, aim to:
 - `PROGRESS.md` — daily tracker, weekly checkpoints, and gap log.
 - `DAILY-LESSONS/` — lesson notes and exercises.
 - `ASSIGNMENTS/` — independent assignments for each completed learning day.
+- `submissions/` — starter Markdown files for your assignment answers and evidence.
 - `FUNDAMENTALS/` — software engineering refreshers.
 - `LLM-ENGINEERING/` — model APIs and application patterns.
 - `RAG/` — retrieval and knowledge systems.
