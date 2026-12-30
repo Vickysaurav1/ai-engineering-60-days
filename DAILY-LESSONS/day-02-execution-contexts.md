@@ -220,3 +220,28 @@ The first statement prints `Engineer`. The second statement throws a `ReferenceE
 **Learner evidence:** Saurav initially predicted both variables would be inaccessible outside the `if` block. This reveals a specific gap around `var` versus `let`/ `const`. We corrected the rule and walked through the actual output: `Engineer`, followed by a `ReferenceError` at `company`.
 
 **Next practice:** Compare the same declarations inside a function, then compare `var` with `let` inside a loop. Explain which scope each variable belongs to.
+
+
+## Follow-up practice — var inside function, let inside block
+
+```js
+function test() {
+  if (true) {
+    var a = 10;
+    let b = 20;
+  }
+
+  console.log(a);
+  console.log(b);
+}
+
+test();
+```
+
+**Actual result:** `10` is printed, then a `ReferenceError` occurs for `b`.
+
+**Learner response:** Saurav answered “a”, correctly identifying that only the `var` variable is accessible after the `if` block.
+
+**Explanation:** `var` is scoped to the surrounding function, while `let` is scoped to the `if` block. The error occurs when execution tries to resolve `b` outside its block.
+
+**Status:** The learner identified the correct accessible variable. Continue reinforcing the boundary with examples; do not yet infer mastery of all hoisting or scope behavior.
