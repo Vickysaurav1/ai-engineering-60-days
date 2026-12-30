@@ -5,10 +5,9 @@ These assignments turn the first two daily lessons into independent practice. Tr
 ## How to work
 
 1. Create a local branch or work on your normal learning branch.
-2. Create a folder named `submissions/` in your local clone.
-3. Save your answers in the corresponding Markdown file:
-   - `submissions/day-01-assignment.md`
-   - `submissions/day-02-assignment.md`
+2. Use the ready-made starter files in [`submissions/`](../submissions/README.md):
+   - [`day-01-submission.md`](../submissions/day-01-submission.md)
+   - [`day-02-submission.md`](../submissions/day-02-submission.md)
 4. For output-prediction tasks, write your prediction **before** running the code.
 5. Run code with Node.js. Record the actual output and explain any difference.
 6. For implementation tasks, include the code and at least one test or example run.
