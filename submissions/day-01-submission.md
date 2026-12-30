@@ -8,21 +8,48 @@
 
 ## Task 1 — Values and types
 
-**My predictions:**
+**My initial predictions (as submitted):**
 
 ```text
-TODO
+20, 28, 4, number, string, boolean
 ```
 
-**Actual output:**
+**Actual output from Node.js:**
 
 ```text
-TODO
+20
+128
+4
+number
+string
+boolean
 ```
 
-**Explanation:**
+**Review and correction:**
 
-TODO
+- `12 + 8` produces the number `20`.
+- `"12" + 8` produces the string `"128"`, not the number `28`. With `+`, JavaScript concatenates when one operand is a string. The number `8` is converted to the string `"8"`, then joined to `"12"`.
+- `"12" - 8` produces the number `4`. The subtraction operator converts the numeric string `"12"` to the number `12` before subtracting.
+- `typeof` itself returns a string. Therefore, the final three results are the strings `"number"`, `"string"`, and `"boolean"`.
+
+**Correct result types:**
+
+| Expression | Result | Type of result |
+|---|---|---|
+| `12 + 8` | `20` | `number` |
+| `"12" + 8` | `"128"` | `string` |
+| `"12" - 8` | `4` | `number` |
+| `typeof 12` | `"number"` | `string` |
+| `typeof "12"` | `"string"` | `string` |
+| `typeof true` | `"boolean"` | `string` |
+
+**My explanation (as submitted):**
+
+> Adding a number to string converts the number into a string, but when we subtract the number from a string, subtraction converts the string to a number. The difference between value 12 and string "12" is the value 12 is number and string 12 is text.
+
+**Mentor feedback:** The explanation is conceptually correct. The important missing detail is that `+` can mean numeric addition or string concatenation, depending on the operands. The `-` operator performs numeric subtraction. A numeric string is still a string until an operation converts it.
+
+**Review status:** Needs one correction (`"12" + 8`) and a little more practice with left-to-right evaluation and result types. The additional check is pending.
 
 ## Task 2 — Functions, parameters, arguments and return
 
