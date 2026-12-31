@@ -268,17 +268,45 @@ Correct implementation. The Promise executor runs immediately and calls `reject(
 
 ## Task 5 — async/await and the caller
 
-**My predicted output:**
+**My initial prediction (as submitted):**
 
-TODO
+```text
+Outside: before
+Outside: after
+Inside: start
+```
 
-**Actual output:**
+**Review:** The prediction is partially correct. `Outside: before` is first, and `Outside: after` appears before the timer finishes. However, `Inside: start` actually runs synchronously when `runTask()` is called, before control returns to the caller.
 
-TODO
+**Correct output:**
 
-**Explanation:**
+```text
+Outside: before
+Inside: start
+Outside: after
+Inside: Timer finished
+Result: Task complete
+```
 
-TODO
+**Execution trace:**
+1. Global code prints `Outside: before`.
+2. Calling `runTask()` begins executing its body immediately.
+3. It prints `Inside: start`.
+4. `pause()` creates a Promise and schedules a timer. At `await`, only the current async function suspends.
+5. Control returns to the caller, which prints `Outside: after`.
+6. When the timer resolves the Promise, `runTask()` resumes and prints `Inside: Timer finished`.
+7. The async function returns `"Task complete"`, fulfilling `taskResult`; its `.then()` callback prints `Result: Task complete`.
+
+**Key rule:** An async function executes synchronously until it reaches its first `await`. The await suspends that async function while the caller continues.
+
+**Mentor review:** The learner correctly understood that the caller continues without waiting for the timer. The missing detail was that the async function's body begins immediately and runs up to the first `await`.
+
+**Remaining questions to answer:**
+- Does `runTask()` pause the entire JavaScript program at `await`?
+- What does `runTask()` return to its caller?
+- Why does `"Outside: after"` appear before `"Inside: Timer finished"`?
+
+**Execution evidence:** Local Node.js output has not yet been reported.
 
 ## Task 6 — Tiny asynchronous workflow
 
