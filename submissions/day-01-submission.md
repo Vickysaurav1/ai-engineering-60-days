@@ -238,9 +238,33 @@ The later `reject` and `resolve` calls do execute as function calls, but they ca
 
 ### 4C. Rejected Promise implementation
 
+**My implementation (as submitted):**
+
 ```js
-// TODO: create and handle a rejected Promise
+const result = new Promise((resolve, reject) => {
+  reject(new Error("Service unavailable"));
+});
+
+result
+  .then(value => console.log("Success:", value))
+  .catch(error => console.log(error.message));
 ```
+
+**Expected output:**
+
+```text
+Service unavailable
+```
+
+**Mentor review:**
+
+Correct implementation. The Promise executor runs immediately and calls `reject()`, settling the Promise as rejected. The success callback passed to `.then()` is skipped. The rejection handler in `.catch()` receives the `Error` object and prints its `message`.
+
+**Good practice noted:** Rejected with an `Error` object rather than a plain string. This preserves useful debugging information, including a stack trace.
+
+**Execution evidence:** The code is syntactically and conceptually correct. Actual local Node.js execution output has not yet been reported.
+
+**Review status:** Task 4C passed by code review; run it locally and confirm the output to complete execution evidence.
 
 ## Task 5 — async/await and the caller
 
