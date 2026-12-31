@@ -10,7 +10,7 @@ Update this file after each session. Mark a day complete only after attempting t
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
 | 2 | Execution contexts, Call Stack + scope | ✅ | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Spaced recall: separate binding lookup, initialization timing, and function-definition scope; reinforce error stopping execution |
-| 3 | Async engineering | 🟡 | — | [Day 3 lesson](DAILY-LESSONS/day-03-async-engineering.md) | Timer vs synchronous execution; awaiting learner exercise and explanation |
+| 3 | Async engineering | 🟡 | 3 (formative) | [Day 3 lesson](DAILY-LESSONS/day-03-async-engineering.md) | Timer schedules later; does not pause whole program; independent trace still pending |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
 | 6 | Python essentials | ⬜ | — | — | — |
@@ -221,3 +221,13 @@ Saurav reported that he could not currently answer any question in the original 
 - **Confidence:** Not assessed yet. Avoid assigning a score before learner response.
 - **Next evidence needed:** Learner predicts a tiny timer example, explains why the callback comes later, and completes a small independent trace. Then update this note and progress with reviewed evidence.
 - **GitHub lesson published:** [Day 3 async engineering](DAILY-LESSONS/day-03-async-engineering.md).
+
+
+## Day 3 learner response — 2026-12-31
+- **Guided trace passed:** Correctly predicted `Start`, `Request sent`, `AI response received` for a `setTimeout` callback.
+- **Learner explanation:** Said the timer “pauses the console.log for 1000 milisecond, meanwhile program continues with the next line”.
+- **Feedback:** Corrected the pause model: `setTimeout` schedules a callback; it does not pause the whole program or a `console.log`. Synchronous statements continue, and the callback runs later when the runtime can process it. 1000 ms is a minimum delay, not an exact execution-time promise.
+- **Evidence of progress:** Correct output ordering; learner understands subsequent synchronous code continues during timer wait. Wording still needs reinforcement.
+- **Confidence:** 3/5 formative estimate for this topic, based on one guided trace and explanation; not a standardized score.
+- **Status:** Day 3 in progress. Independent exercise not yet submitted; don't mark complete.
+- **Next revision:** Explain scheduling vs pausing in own words; trace `Start`, timer `Later`, `End`; then introduce event-loop queue with a small diagram before Promises/microtasks.
