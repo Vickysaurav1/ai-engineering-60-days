@@ -492,3 +492,25 @@ B
 **Key distinction reinforced:** An async function runs synchronously until its first `await`; code after the `await` resumes asynchronously, even for an already-fulfilled Promise.
 
 **Review status:** The earlier await/caller concept is developing. This mini-check identified a remaining misconception about code before the first `await`; revisit with one more short trace before treating Task 5 as fully understood.
+
+
+### Task 5 — Explaining why code before and after await runs at different times
+
+**Learner's explanation (as submitted):**
+
+> because first() calls the first which will immediatly executes the 1 and then await wait for the promise to resolve hence the program pauses this section and goes to execute the other log and then come back to this function again
+
+**Mentor review:** Correct core explanation. Calling `first()` starts the async function immediately, so `console.log("1")` runs synchronously. At `await`, only the remaining part of `first()` is suspended; the caller continues and prints `B`. When the awaited Promise settles, the continuation is scheduled as a microtask and later resumes to print `2`.
+
+**Subtle point:** In this particular example, `Promise.resolve()` is already fulfilled. Nevertheless, `await` still suspends the rest of the async function and schedules its continuation as a microtask. It does not continue inline before the caller's synchronous `console.log("B")`.
+
+**Expected output:**
+
+```text
+A
+1
+B
+2
+```
+
+**Review status:** Learner correctly explained why `1` runs before `B` and `2` runs after `B`. The microtask scheduling detail has been introduced for deeper understanding.
