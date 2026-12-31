@@ -453,3 +453,42 @@ The learner correctly recognized that `runTask()` suspends and that the caller c
 **Correct mental model:** `await` pauses the current async function, not the whole JavaScript program. JavaScript executes synchronously until it reaches the `await`; then the caller can continue while the awaited operation is pending.
 
 **Review status:** Core behavior understood with a wording/causality correction. Continue with one small independent output trace to reinforce the rule.
+
+
+### Task 5 — Final mini-check: already-fulfilled Promise at await
+
+**Challenge:**
+
+```js
+async function first() {
+  console.log("1");
+  await Promise.resolve();
+  console.log("2");
+}
+
+console.log("A");
+first();
+console.log("B");
+```
+
+**Learner prediction:** `A`, `B`, `1`, `2`.
+
+**Correct output:**
+
+```text
+A
+1
+B
+2
+```
+
+**Mentor explanation:**
+- Global code prints `A`.
+- Calling `first()` starts executing its body synchronously, so it prints `1` before returning to the caller.
+- `await Promise.resolve()` suspends the remainder of `first()` and schedules its continuation as a microtask. This happens even though the Promise is already fulfilled.
+- The caller resumes and prints `B`.
+- The microtask resumes `first()`, which prints `2`.
+
+**Key distinction reinforced:** An async function runs synchronously until its first `await`; code after the `await` resumes asynchronously, even for an already-fulfilled Promise.
+
+**Review status:** The earlier await/caller concept is developing. This mini-check identified a remaining misconception about code before the first `await`; revisit with one more short trace before treating Task 5 as fully understood.
