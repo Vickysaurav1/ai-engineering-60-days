@@ -10,7 +10,7 @@ Update this file after each session. Mark a day complete only after attempting t
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
 | 2 | Execution contexts, Call Stack + scope | ✅ | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Spaced recall: separate binding lookup, initialization timing, and function-definition scope; reinforce error stopping execution |
-| 3 | Async engineering | 🟡 | 3 (formative) | [Day 3 lesson](DAILY-LESSONS/day-03-async-engineering.md) | Timer schedules later; does not pause whole program; independent trace still pending |
+| 3 | Async engineering | 🟡 | 4 (formative) | [Day 3 lesson](DAILY-LESSONS/day-03-async-engineering.md) | Timer delay is a minimum, not exact; short Event Loop trace and recap before completion |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
 | 6 | Python essentials | ⬜ | — | — | — |
@@ -231,3 +231,11 @@ Saurav reported that he could not currently answer any question in the original 
 - **Confidence:** 3/5 formative estimate for this topic, based on one guided trace and explanation; not a standardized score.
 - **Status:** Day 3 in progress. Independent exercise not yet submitted; don't mark complete.
 - **Next revision:** Explain scheduling vs pausing in own words; trace `Start`, timer `Later`, `End`; then introduce event-loop queue with a small diagram before Promises/microtasks.
+
+
+## Day 3 independent exercise completed — 2026-12-31
+- **Learner evidence:** Correctly predicted `Start`, `End`, `Later` for a 2000 ms timer. Explained that the timer does not stop the program; it delays the callback while the next line continues. Correctly stated that `setTimeout` schedules a callback function with a delay.
+- **Feedback:** Strong corrected mental model. The delay is a minimum scheduling delay; actual callback execution can be later depending on runtime scheduling and current work.
+- **Confidence:** 4/5 formative estimate for synchronous-vs-timer scheduling, based on a guided trace plus an independent trace and explanation.
+- **Status:** Day 3 exercise passed; lesson remains in progress until a short Event Loop trace and plain-language recap are completed.
+- **Next:** Explain Call Stack, timer waiting queue, and Event Loop as a simple coordinator. Then give one small prediction task before lesson wrap-up.
