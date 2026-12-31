@@ -310,21 +310,90 @@ Result: Task complete
 
 ## Task 6 — Tiny asynchronous workflow
 
+**My implementation (as submitted):**
+
 ```js
-// TODO: implement wait(ms) and getWelcomeMessage(name)
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+const getWelcomeMessage = async (name) => {
+  console.log("preparing message...");
+  await wait(300);
+  try {
+    if (!name) {
+      throw new Error("Name is required");
+    }
+  } catch (error) {
+    console.error(error.message);
+    return "Error: Name is required";
+  }
+  return `Welcome, ${name}!`;
+};
+
+getWelcomeMessage("Saurav").then(message => console.log(message));
 ```
 
-**Example output:**
+**Mentor review — what is correct:**
+- `wait(ms)` returns a Promise and uses `setTimeout` to call `resolve` later without blocking the JavaScript thread.
+- `getWelcomeMessage` is an async function.
+- It uses `await wait(300)` to suspend its own continuation while the timer is pending.
+- It returns a personalized message.
+- The caller uses `.then()` to receive and print the fulfilled value.
 
-TODO
+**Expected output for the supplied call:**
 
-**How I handled errors:**
+```text
+preparing message...
+Welcome, Saurav!
+```
 
-TODO
+The message appears after the timer delay. The capitalization and punctuation differ slightly from the assignment's sample output, but the behavior is correct.
 
-**Explanation of caller behavior while awaiting:**
+**Important error-handling refinement:**
 
-TODO
+The current `catch` catches the validation error and returns an ordinary string. That means the async function's Promise is fulfilled with the string `"Error: Name is required"`; it is not rejected. Also, `await wait(300)` is outside the `try` block, so a rejection from `wait()` would not be caught by that internal `catch`.
+
+A clearer pattern is to let the function throw and handle the rejected Promise at the caller:
+
+```js
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function getWelcomeMessage(name) {
+  console.log("Preparing message");
+
+  if (!name) {
+    throw new Error("Name is required");
+  }
+
+  await wait(300);
+  return `Welcome, ${name}`;
+}
+
+async function main() {
+  try {
+    const message = await getWelcomeMessage("Saurav");
+    console.log(message);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
+main();
+```
+
+This demonstrates both Promise outcomes correctly:
+- With a valid name, `getWelcomeMessage()` returns a fulfilled Promise carrying the welcome message.
+- With a missing name, throwing an Error causes its Promise to reject; the caller's `catch` handles it.
+
+**Review status:** Core asynchronous implementation passed. Error-handling approach needs refinement and a test of the rejected path.
+
+**Suggested local tests:**
+1. Call `main()` with `"Saurav"`; confirm the welcome message.
+2. Call `main()` with an empty string; confirm `Name is required` is handled without an unhandled rejection.
+3. Confirm that `wait(300)` does not block the caller from executing other synchronous work.
 
 ## Reflection
 
