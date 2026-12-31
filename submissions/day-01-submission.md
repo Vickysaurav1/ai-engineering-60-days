@@ -583,3 +583,6 @@ B
 ```
 
 **Review status:** Learner correctly explained why `1` runs before `B` and `2` runs after `B`. The microtask scheduling detail has been introduced for deeper understanding.
+
+
+**Learner process note:** Saurav reported that he completed the Task 6 implementation with help from editor autocomplete. This is valid tool-assisted development practice. The implementation should be considered autocomplete-assisted rather than fully typed independently. The learning objective remains to understand each line, validate both success and failure paths, and be able to modify/debug the implementation without relying on suggestions.
