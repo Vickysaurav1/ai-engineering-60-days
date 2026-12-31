@@ -586,3 +586,20 @@ B
 
 
 **Learner process note:** Saurav reported that he completed the Task 6 implementation with help from editor autocomplete. This is valid tool-assisted development practice. The implementation should be considered autocomplete-assisted rather than fully typed independently. The learning objective remains to understand each line, validate both success and failure paths, and be able to modify/debug the implementation without relying on suggestions.
+
+
+**Mentor rating for Task 6:** **7/10**
+
+| Area | Score |
+|---|---:|
+| Promise-based `wait()` implementation | 9/10 |
+| Correct use of `async/await` | 9/10 |
+| Returning the welcome message | 10/10 |
+| Error handling | 5/10 |
+| Testing and validation evidence | 6/10 |
+
+**Reason for the score:** The Promise-based delay, async function, await usage, and successful return path are implemented correctly. The main weakness is the error path: the local catch logs the error and returns an ordinary string, so the async function fulfils rather than rejects; the caller's `.then()` will then print that returned error string as well. The catch also does not include the awaited `wait(300)` operation. The learner has not yet submitted evidence of running both success and failure tests or independently explaining each line.
+
+**Autocomplete note:** No deduction for using editor autocomplete. The score reflects the solution's behavior and demonstrated understanding, not whether every character was typed manually.
+
+**Next improvement to reach 9–10/10:** Use one consistent error-handling strategy (prefer throwing from `getWelcomeMessage` and catching at the caller), then run success and failure tests and explain the flow.
