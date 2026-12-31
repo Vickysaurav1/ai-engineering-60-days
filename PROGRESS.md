@@ -10,7 +10,7 @@ Update this file after each session. Mark a day complete only after attempting t
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
 | 2 | Execution contexts, Call Stack + scope | ✅ | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Spaced recall: separate binding lookup, initialization timing, and function-definition scope; reinforce error stopping execution |
-| 3 | Async engineering | ⬜ | — | — | — |
+| 3 | Async engineering | 🟡 | — | [Day 3 lesson](DAILY-LESSONS/day-03-async-engineering.md) | Timer vs synchronous execution; awaiting learner exercise and explanation |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
 | 6 | Python essentials | ⬜ | — | — | — |
@@ -212,3 +212,12 @@ Saurav reported that he could not currently answer any question in the original 
 - **Confidence:** 4/5 formative estimate, based on exercises in this lesson (not a standardized test score).
 - **Next:** Day 3 — asynchronous JavaScript engineering and event loop foundations.
 - **GitHub lesson:** [Day 2 execution-context and scope notes](DAILY-LESSONS/day-02-execution-contexts.md).
+
+
+## Day 3 session started — 2026-12-31
+- **Status:** In progress; lesson delivered, learner exercise not yet submitted.
+- **Objective:** Distinguish synchronous statements from timer callbacks scheduled for later; begin rebuilding the event-loop model gently.
+- **Prior evidence used:** Day 2 completed with guided exercises on execution context, call stack, scope, shadowing, and hoisting. Day 1 async/await understanding was guided and remains a light revision target.
+- **Confidence:** Not assessed yet. Avoid assigning a score before learner response.
+- **Next evidence needed:** Learner predicts a tiny timer example, explains why the callback comes later, and completes a small independent trace. Then update this note and progress with reviewed evidence.
+- **GitHub lesson published:** [Day 3 async engineering](DAILY-LESSONS/day-03-async-engineering.md).
