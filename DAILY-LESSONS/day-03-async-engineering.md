@@ -95,3 +95,13 @@ Suggested commit message for learner code: `learn(day-03): trace synchronous cod
 - **Progress:** Independent exercise passed. Demonstrated output order and corrected earlier pause misconception in own words. Confidence 4/5 formative for synchronous-vs-timer scheduling, based on repeated guided and independent traces.
 - **Next concept introduced:** Event Loop as the runtime coordinator that lets queued callbacks run after current synchronous work; Call Stack = executing work, timer callback queue = waiting work. Keep analogy simple and later clarify host-runtime/browser vs Node details.
 - **Day 3 status:** Independent exercise passed; continue one short event-loop trace and recap before marking lesson complete.
+
+
+## Day 3 Event Loop check and completion — 2026-12-31
+- **Learner evidence:** Correctly predicted `One`, `Three`, `Two` for a zero-delay timer trace.
+- **Learner explanation:** Said the timer callback cannot force `Two` between `One` and `Three` because the currently executing program isn't interrupted; mentioned the Call Stack and Event Loop.
+- **Feedback:** Core reasoning is correct. Refined roles: Call Stack holds the currently executing function work; the timer schedules callback work; the Event Loop/runtime coordinates when queued callbacks can run after current synchronous work completes. The Event Loop does not interrupt an active synchronous statement sequence.
+- **Recap:** Synchronous statements run in order. `setTimeout` schedules a callback for later and doesn't pause the program. A delay of 0 means “as soon as the runtime can process it,” not “immediately before the next line.”
+- **Status:** Day 3 complete for the synchronous-vs-timer callback foundation, with evidence from guided and independent traces and an Event Loop explanation.
+- **Confidence:** 4/5 formative estimate for this topic. Keep revisiting timer delay as a minimum rather than exact execution time; Promise microtasks and queue priority are future topics, not assumed mastered.
+- **Next:** Day 4 begins TypeScript boundaries, while briefly reviewing this timer trace as spaced recall.
