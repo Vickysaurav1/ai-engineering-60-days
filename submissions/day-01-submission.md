@@ -603,3 +603,49 @@ B
 **Autocomplete note:** No deduction for using editor autocomplete. The score reflects the solution's behavior and demonstrated understanding, not whether every character was typed manually.
 
 **Next improvement to reach 9–10/10:** Use one consistent error-handling strategy (prefer throwing from `getWelcomeMessage` and catching at the caller), then run success and failure tests and explain the flow.
+
+
+---
+
+## Overall Day 1 Assignment Review
+
+**Mentor score: 7/10**  
+**Assessment type:** Formative review based on submitted answers, explanations, code and follow-up checks. This is not a standardized test score.
+
+### Topic-level assessment
+
+| Topic | Score | Evidence / next step |
+|---|---:|---|
+| Variables, data types and coercion | 7/10 | Initial string-concatenation prediction needed correction; later correctly predicted three left-to-right coercion examples. |
+| Functions, parameters and return | 8/10 | Correctly traced return behavior and identified parameters/arguments; implementation needed a local variable declaration and requested test cases. |
+| Synchronous vs asynchronous execution | 7/10 | Correct initial timer output and callback reference exercise; local execution evidence for the original snippet not reported. |
+| Promise states and settlement | 8/10 | Understood first settlement wins and wrote a correct rejection handler; refined fulfilled/rejected terminology and distinction between calling reject and changing an already-settled Promise. |
+| Callbacks | 8/10 | Initially unsure of callback; then correctly identified callback reference and distinguished `sayHello` from `sayHello()`. |
+| async/await and execution order | 6/10 | Initial trace missed synchronous code before the first await; later explained caller continuation and microtask behavior after guided correction. Needs spaced practice. |
+| Asynchronous workflow implementation | 7/10 | Built a Promise-based delay and async welcome function with autocomplete assistance; error handling returned an error string rather than rejecting, and both success/failure paths still need execution evidence. |
+
+### Demonstrated strengths
+
+- Can explain the basic roles of parameters, arguments, and return values.
+- Can reason about Promise fulfilment/rejection and the first-settlement-wins rule after correction.
+- Correctly identifies a callback function reference and distinguishes passing a function from invoking it.
+- Can assemble a small asynchronous workflow using `Promise`, `setTimeout`, `async`, and `await`.
+
+### Main revision priorities
+
+1. Trace the exact order of synchronous statements before and after the first `await`, including already-fulfilled Promises and microtask continuation.
+2. Distinguish returning an ordinary error string (fulfilled Promise) from throwing/rejecting (rejected Promise).
+3. Practise modifying and debugging the Task 6 workflow, including success and failure tests. Autocomplete use is recorded as tool-assisted work and was not penalized.
+
+### Evidence limitations
+
+Some tasks were evaluated from predictions and code review rather than reported local Node.js runs. Specifically, local execution output was not reported for the original Task 1 coercion snippets, Task 2A/2B test cases, Task 3, Task 4B/4C, Task 5, and Task 6 success/failure tests. The score reflects demonstrated reasoning and submitted code, not verified execution of every snippet.
+
+### Recommended next step
+
+Before or during Day 3 spaced recall, revisit one small exercise each on:
+- synchronous code before the first `await`;
+- the Promise microtask continuation;
+- returning versus throwing an error from an async function.
+
+**Overall verdict:** Good foundation and meaningful progress. Keep using autocomplete, but make sure you can explain, test, and change every line of code you accept.
