@@ -86,3 +86,12 @@ Suggested commit message for learner code: `learn(day-03): trace synchronous cod
 - **Understanding demonstrated:** Correct output ordering and intuition that the next statement executes while the callback is waiting. The pause/blocking wording remains a misconception to revise.
 - **Status:** Day 3 remains in progress; learner has answered the guided trace but has not yet submitted the independent exercise.
 - **Next:** Ask for a small independent `Start` / timer `Later` / `End` trace, then explain the difference between timer delay and exact timing. Keep event loop and Promise queues gentle and incremental.
+
+
+## Independent exercise completed — 2026-12-31
+- **Learner evidence:** Correctly predicted `Start`, `End`, `Later` for a `setTimeout` callback with 2000 ms delay.
+- **Learner explanation:** “no - it dosen't stop the progeram, rather it delays the later printing by 2 second while continuing to work on next line. setTimeout schedules the callback function with a delay”.
+- **Feedback:** Core model is now correct: `setTimeout` schedules callback work; synchronous code continues without waiting. Refine that 2000 ms is a minimum delay, not a guarantee of exact callback time.
+- **Progress:** Independent exercise passed. Demonstrated output order and corrected earlier pause misconception in own words. Confidence 4/5 formative for synchronous-vs-timer scheduling, based on repeated guided and independent traces.
+- **Next concept introduced:** Event Loop as the runtime coordinator that lets queued callbacks run after current synchronous work; Call Stack = executing work, timer callback queue = waiting work. Keep analogy simple and later clarify host-runtime/browser vs Node details.
+- **Day 3 status:** Independent exercise passed; continue one short event-loop trace and recap before marking lesson complete.
