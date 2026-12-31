@@ -194,17 +194,47 @@ A Promise may remain pending before it settles. Once settled, it cannot transiti
 
 ### 4B. First settlement wins
 
-**My prediction:**
+**Challenge:**
 
-TODO
+```js
+const result = new Promise((resolve, reject) => {
+  resolve("First result");
+  reject(new Error("Second result"));
+  resolve("Third result");
+});
 
-**Actual output:**
+result
+  .then(value => console.log("Success:", value))
+  .catch(error => console.log("Failure:", error.message));
+```
 
-TODO
+**Learner's answers:**
+- Predicted the result as `First result`.
+- Said `reject()` would not execute.
+- Said the second `resolve()` would not change anything.
+- Explained that once the Promise is resolved, its state cannot change; later settlement attempts are ineffective.
 
-**Explanation:**
+**Expected output:**
 
-TODO
+```text
+Success: First result
+```
+
+**Mentor review:**
+
+The output and core first-settlement-wins principle are correct. One important distinction: the Promise constructor's executor function runs synchronously. Therefore, JavaScript calls all three settlement functions in order:
+
+```js
+resolve("First result");              // fulfils the Promise
+reject(new Error("Second result"));   // called, but has no effect
+resolve("Third result");              // called, but has no effect
+```
+
+The later `reject` and `resolve` calls do execute as function calls, but they cannot change the Promise's already-settled state or value. The attached `.then()` handles the fulfilled result, so it logs the first value.
+
+**Terminology refinement:** Say "the later reject/resolve functions are called but ignored by the already-settled Promise", rather than "they do not execute."
+
+**Review status:** First-settlement-wins concept passed; corrected distinction between a settlement function being called and a Promise's state changing.
 
 ### 4C. Rejected Promise implementation
 
