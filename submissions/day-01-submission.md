@@ -433,3 +433,23 @@ function runTask() {
 ```
 
 **Review status:** Correct choice and developing explanation. Continue reinforcing the difference between the `async` function's Promise return and the value eventually carried by that Promise.
+
+
+### Task 5 — Follow-up: what pauses at await?
+
+**Learner explanation (as submitted):**
+
+> runTask() - this will pause because then the pause() calls -setTimeout. outside:after executes before inside:timer finished because of the synchronous nature of JS it makes the program wait for runTask but simultaneously it continues to execute the other tasks.
+
+**Mentor review:**
+
+The learner correctly recognized that `runTask()` suspends and that the caller continues. The causal explanation needed refinement:
+
+- Calling `runTask()` starts executing its body immediately and synchronously, up to the first `await`.
+- `await pause()` suspends only the current async function (`runTask`) while the Promise is pending.
+- The caller is not blocked or made to wait for `runTask`; it continues with the next statement and prints `Outside: after`.
+- When the timer fulfils the Promise, the suspended async function is scheduled to resume and later prints `Inside: Timer finished`.
+
+**Correct mental model:** `await` pauses the current async function, not the whole JavaScript program. JavaScript executes synchronously until it reaches the `await`; then the caller can continue while the awaited operation is pending.
+
+**Review status:** Core behavior understood with a wording/causality correction. Continue with one small independent output trace to reinforce the rule.
