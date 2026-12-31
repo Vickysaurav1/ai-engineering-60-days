@@ -136,18 +136,31 @@ console.log(calculateDiscountedPrice(500, 50));   // 450
 
 ## Task 3 — Synchronous versus asynchronous execution
 
-**My prediction:**
+**My prediction (as submitted):**
 
-TODO
+```text
+A
+C
+B
+```
 
-**Actual output:**
+**Actual output:** _Not yet reported; run the snippet locally to confirm._
 
-TODO
+**My explanation (as submitted):**
 
-**Explanation:**
+> B didn't appear in between A and B because due to synchronous nature of JavaScript, the code started executing and A printed then it encountered setTimeout which will wait for its interval in the call stack and till that time the program will execute the C and then B gets executed. No, only the program affected by setTimeout. The callback I am not getting.
 
-TODO
+**Mentor review:**
 
+- The output prediction `A, C, B` is correct.
+- Correct: JavaScript continues with the next synchronous statement instead of waiting for the timer.
+- Refinement: the timer is managed by the JavaScript runtime, not held waiting inside the Call Stack. Once the timer is ready, its callback can be queued for execution. The event loop allows it to run when the current synchronous work has finished and the stack is clear.
+- The statement "only the program affected by setTimeout" needs a little precision: `setTimeout` does not pause the program or block other synchronous work. It schedules a function to run later.
+- **Callback explanation:** A callback is a function passed to another function so that it can be called later or at an appropriate time. In `setTimeout(() => { console.log("B"); }, 0)`, the arrow function is the callback. `setTimeout` receives the function itself and arranges for it to run after the timer is ready.
+
+**Learning analogy:** Giving a restaurant your phone number and asking it to call when your table is ready is like registering a callback. You continue with other work instead of waiting at the restaurant counter.
+
+**Review status:** Prediction passed. Callback explanation taught; learner's own explanation and local execution output still pending.
 ## Task 4 — Promise behavior
 
 ### 4A. Promise states
