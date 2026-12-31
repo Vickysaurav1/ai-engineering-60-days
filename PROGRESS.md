@@ -10,7 +10,7 @@ Update this file after each session. Mark a day complete only after attempting t
 |---:|---|---|---:|---|---|
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
 | 2 | Execution contexts, Call Stack + scope | ✅ | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Spaced recall: separate binding lookup, initialization timing, and function-definition scope; reinforce error stopping execution |
-| 3 | Async engineering | 🟡 | 4 (formative) | [Day 3 lesson](DAILY-LESSONS/day-03-async-engineering.md) | Timer delay is a minimum, not exact; short Event Loop trace and recap before completion |
+| 3 | Async engineering | ✅ | 4 (formative) | [Day 3 lesson](DAILY-LESSONS/day-03-async-engineering.md) | Revisit timer delay as a minimum, not exact; Promise microtask priority is a future topic |
 | 4 | TypeScript boundaries | ⬜ | — | — | — |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
 | 6 | Python essentials | ⬜ | — | — | — |
@@ -239,3 +239,13 @@ Saurav reported that he could not currently answer any question in the original 
 - **Confidence:** 4/5 formative estimate for synchronous-vs-timer scheduling, based on a guided trace plus an independent trace and explanation.
 - **Status:** Day 3 exercise passed; lesson remains in progress until a short Event Loop trace and plain-language recap are completed.
 - **Next:** Explain Call Stack, timer waiting queue, and Event Loop as a simple coordinator. Then give one small prediction task before lesson wrap-up.
+
+
+
+## Day 3 Event Loop check and completion — 2026-12-31
+- **Learner evidence:** Correctly predicted `One`, `Three`, `Two` for a zero-delay timer trace. Explained that the callback cannot interrupt current execution to print between the first and third synchronous statements; identified the Call Stack and Event Loop in the explanation.
+- **Feedback:** Correct core model. Call Stack tracks currently executing work; timer schedules callback work; Event Loop/runtime coordinates when queued callbacks can run after current synchronous work finishes. It does not interrupt an active synchronous sequence.
+- **Recap passed:** Synchronous statements run in order; `setTimeout` schedules callback work for later and doesn't pause the program; 0 ms means as soon as practical after runtime conditions, not immediately before the next line.
+- **Status:** Day 3 complete for the synchronous-vs-timer callback foundation, based on guided and independent traces plus learner explanation.
+- **Confidence:** 4/5 formative estimate. Revision target: timer delay is a minimum, not exact. Promise microtasks and queue priority remain future topics.
+- **Next:** Day 4 — TypeScript boundaries; begin with a gentle review of JavaScript types and what TypeScript checks before runtime.
