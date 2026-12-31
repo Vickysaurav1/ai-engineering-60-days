@@ -277,3 +277,30 @@ console.log(10 + 5 + "2");
 **Evidence note:** These are confirmed correct predictions. Actual local Node.js execution output has not yet been reported.
 
 **Task 1 review status:** Conceptual follow-up passed. Initial `"12" + 8` prediction was corrected through review; the learner then correctly handled all three left-to-right coercion examples. Run the snippets locally and record actual output to finish the evidence.
+
+
+### Task 3 — Callback follow-up exercise
+
+Example:
+
+```js
+function sayHello() {
+  console.log("Hello Saurav");
+}
+
+setTimeout(sayHello, 1000);
+console.log("End");
+```
+
+**Learner answers:**
+1. Predicted output order: `End`, then `Hello Saurav`.
+2. Identified `sayHello` as the callback.
+3. Explained that `sayHello` is passed as a function reference rather than invoked immediately.
+
+**Review:** All three answers are correct.
+
+**Key distinction:**
+- `sayHello` refers to the function and passes it to `setTimeout`.
+- `sayHello()` invokes the function immediately and passes its return value. In this example, that return value is `undefined`, not a callback function.
+
+**Review status:** The learner correctly identified callback function reference vs immediate invocation. Local execution output for the original Task 3 snippet has not yet been reported.
