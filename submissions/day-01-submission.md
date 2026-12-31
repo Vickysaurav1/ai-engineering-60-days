@@ -411,3 +411,25 @@ console.log("End");
 - `sayHello()` invokes the function immediately and passes its return value. In this example, that return value is `undefined`, not a callback function.
 
 **Review status:** The learner correctly identified callback function reference vs immediate invocation. Local execution output for the original Task 3 snippet has not yet been reported.
+
+
+### Task 5 — async function return value check
+
+**Learner answer:** Chose **B** — `runTask()` returns a Promise that will eventually fulfil with `"Task complete"`. Explanation: `runTask` uses async/await, which the learner described as a modern way to write Promises.
+
+**Review:** Correct choice. Refinement: an `async` function always returns a Promise. The `async` keyword does not merely decorate a Promise; it defines the function's return behavior. A normal returned value is wrapped in a fulfilled Promise. An uncaught error/throw causes the returned Promise to reject. `await` is syntax for pausing the async function until a Promise settles and then obtaining its fulfilment value (or throwing on rejection).
+
+Equivalent simplified example:
+
+```js
+async function runTask() {
+  return "Task complete";
+}
+
+// Conceptually equivalent:
+function runTask() {
+  return Promise.resolve("Task complete");
+}
+```
+
+**Review status:** Correct choice and developing explanation. Continue reinforcing the difference between the `async` function's Promise return and the value eventually carried by that Promise.
