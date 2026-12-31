@@ -165,7 +165,32 @@ B
 
 ### 4A. Promise states
 
-TODO
+**My explanation (as submitted):**
+
+> Promise has 3 states:
+> 1. pending — when the operation is going on
+> 2. Resolve — when the operation is successful
+> 3. Reject — when the operation is not successful
+>
+> Analogy: If I ordered a book from Amazon, once the order is placed the delivery process is pending. If delivery is successful, it is resolved; if delivery is not completed for an unforeseen reason, it is rejected.
+
+**Mentor review:**
+
+The lifecycle and delivery analogy are sound. Correct technical terminology:
+
+| Promise state | Meaning |
+|---|---|
+| `pending` | The operation has not completed yet. |
+| `fulfilled` | The operation completed successfully. |
+| `rejected` | The operation failed. |
+
+`resolve` and `reject` are functions used to settle a Promise; they are not state names:
+- `resolve(value)` fulfils the Promise with a value.
+- `reject(reason)` rejects the Promise with a reason (often an `Error`).
+
+A Promise may remain pending before it settles. Once settled, it cannot transition to the other outcome. Also, placing an order does not guarantee successful delivery; the Promise represents the eventual outcome, which may be success or failure.
+
+**Review status:** Core understanding passed. Terminology refined: use `fulfilled` and `rejected` for states, and `resolve()` / `reject()` for settlement functions.
 
 ### 4B. First settlement wins
 
