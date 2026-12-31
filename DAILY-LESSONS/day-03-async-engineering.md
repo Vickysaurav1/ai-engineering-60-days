@@ -77,3 +77,12 @@ JavaScript runs current synchronous statements in order. Scheduling a timer lets
 ## GitHub artifact
 Suggested learner artifact: add the independent timer exercise and its observed output to this lesson note after review.
 Suggested commit message for learner code: `learn(day-03): trace synchronous code and timer callback`
+
+
+## Learner response and feedback — 2026-12-31
+- **Learner evidence:** Correctly predicted `Start`, `Request sent`, `AI response received` for a timer callback scheduled with a 1000 ms delay.
+- **Initial explanation:** “because settimeout pauses the console.log for 1000 milisecond, meanwhile program continues with the next line”.
+- **Correction taught:** `setTimeout` does not pause `console.log` or the whole program. It schedules a callback for later; synchronous statements continue. The delay is a minimum scheduling delay, not a guarantee of execution at exactly 1000 ms.
+- **Understanding demonstrated:** Correct output ordering and intuition that the next statement executes while the callback is waiting. The pause/blocking wording remains a misconception to revise.
+- **Status:** Day 3 remains in progress; learner has answered the guided trace but has not yet submitted the independent exercise.
+- **Next:** Ask for a small independent `Start` / timer `Later` / `End` trace, then explain the difference between timer delay and exact timing. Keep event loop and Promise queues gentle and incremental.
