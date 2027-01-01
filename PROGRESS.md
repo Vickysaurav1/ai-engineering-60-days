@@ -11,7 +11,7 @@ Update this file after each session. Mark a day complete only after attempting t
 | 1 | JavaScript foundations + async/await | ✅ | 4 | [Day 1 lesson](DAILY-LESSONS/day-01-foundations-async-await.md) | Revisit rejected Promise behavior at await; async/await pause-resume model understood |
 | 2 | Execution contexts, Call Stack + scope | ✅ | 4 | [Day 2 notes](DAILY-LESSONS/day-02-execution-contexts.md) | Spaced recall: separate binding lookup, initialization timing, and function-definition scope; reinforce error stopping execution |
 | 3 | Async engineering | ✅ | 4 (formative) | [Day 3 lesson](DAILY-LESSONS/day-03-async-engineering.md) | Revisit timer delay as a minimum, not exact; Promise microtask priority is a future topic |
-| 4 | TypeScript boundaries | ⬜ | — | — | — |
+| 4 | TypeScript boundaries | 🟡 | Not assessed | [Day 4 lesson](DAILY-LESSONS/day-04-typescript-boundaries.md) | Distinguish static type-checking from runtime behavior; complete first prediction exercise |
 | 5 | HTTP and APIs | ⬜ | — | — | — |
 | 6 | Python essentials | ⬜ | — | — | — |
 | 7 | Debugging and testing | ⬜ | — | — | — |
@@ -249,3 +249,15 @@ Saurav reported that he could not currently answer any question in the original 
 - **Status:** Day 3 complete for the synchronous-vs-timer callback foundation, based on guided and independent traces plus learner explanation.
 - **Confidence:** 4/5 formative estimate. Revision target: timer delay is a minimum, not exact. Promise microtasks and queue priority remain future topics.
 - **Next:** Day 4 — TypeScript boundaries; begin with a gentle review of JavaScript types and what TypeScript checks before runtime.
+
+
+
+## Day 4 session started — 2027-01-01
+- **Status:** In progress; lesson delivered, learner prediction not yet submitted.
+- **Objective:** Understand that TypeScript can catch certain type mismatches before JavaScript executes.
+- **Teaching approach:** Start from a familiar JavaScript value and a simple runtime TypeError, then show the corresponding TypeScript annotation. Avoid assuming compiler setup or TS syntax knowledge.
+- **Core distinction:** TypeScript's static checker examines declared expectations and code usage before runtime; it does not by itself validate external API data at runtime.
+- **Confidence:** Not assessed; wait for learner's prediction and explanation.
+- **Evidence needed:** Predict which assignment in the `age: number` snippet is invalid and explain why. Then discuss a type that can represent both a number and a text fallback.
+- **Next:** Review the learner's response, correct gently, and update this note and tracker with evidence. Do not commit learner exercise until reviewed.
+- **Lesson artifact:** [Day 4 TypeScript boundaries](DAILY-LESSONS/day-04-typescript-boundaries.md).
