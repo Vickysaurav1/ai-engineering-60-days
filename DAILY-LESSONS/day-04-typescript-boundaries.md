@@ -82,3 +82,23 @@ This lesson note is the Day 4 learning artifact. Suggested learner exercise comm
 ## Reference
 - [Official TypeScript Handbook — The Basics](https://www.typescriptlang.org/docs/handbook/2/basic-types)
 - [Official TypeScript Handbook — TypeScript for JavaScript Programmers](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes)
+
+
+## Scheduled continuation — 2027-01-02
+
+### Distinguish a type-checking error from runtime behavior
+
+For the prediction exercise:
+```ts
+let age: number = 30;
+age = 31;
+age = "thirty";
+console.log(age);
+```
+
+- The first assignment is valid: `30` is a number.
+- The second assignment is valid: `31` is also a number.
+- The third assignment is the type mismatch: the variable was declared as `number`, but the new value is a string.
+- TypeScript reports this during type-checking. A type error is a development-time diagnostic, not itself a JavaScript exception thrown by the running program. Whether a build emits JavaScript despite type errors depends on the project's compiler/build configuration; don't assume a type error is automatically a runtime guard.
+
+**Do not mark the exercise complete yet:** learner response is still pending. The next coaching turn should review the learner's prediction before introducing any new type syntax.
