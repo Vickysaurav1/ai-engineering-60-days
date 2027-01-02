@@ -261,3 +261,10 @@ Saurav reported that he could not currently answer any question in the original 
 - **Evidence needed:** Predict which assignment in the `age: number` snippet is invalid and explain why. Then discuss a type that can represent both a number and a text fallback.
 - **Next:** Review the learner's response, correct gently, and update this note and tracker with evidence. Do not commit learner exercise until reviewed.
 - **Lesson artifact:** [Day 4 TypeScript boundaries](DAILY-LESSONS/day-04-typescript-boundaries.md).
+
+
+## Day 4 continuation — 2027-01-02
+- **Lesson state:** In progress. The first TypeScript type-annotation explanation and prediction exercise have been published; learner response is pending.
+- **Concept reinforced in notes:** A mismatch such as assigning a string to a variable declared as `number` is reported by TypeScript's static checker. It is not automatically a JavaScript runtime exception; emission behavior depends on project configuration.
+- **Evidence/confidence:** Not assessed; do not infer understanding until the learner explains the prediction.
+- **Next:** Review the learner's answer to the `age: number` trace. Then use a small correction/build exercise before introducing type inference or union types.
